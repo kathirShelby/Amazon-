@@ -68,10 +68,10 @@ products.forEach((product)=>{
             const productId=button.dataset.productId;
 
             let matchingItem;
-          cart.forEach((iteam)=>{
-            if(productId=== iteam.productId){
+          cart.forEach((item)=>{
+            if(productId=== item.productId){
 
-              matchingItem=iteam;
+              matchingItem=item;
             }
           });
           if (matchingItem){
@@ -82,9 +82,19 @@ products.forEach((product)=>{
               quantity:1
             });
           }  
-            console.log(cart);
-            })
-          })
+          let cartQuantity = 0;
+             
+          cart.forEach((item)=>{
+
+            cartQuantity+=item.quantity;
+
+          });
+
+
+          document.querySelector('.js-cart-quantity').
+          innerHTML=cartQuantity;
+            });
+          });
 
 
 
