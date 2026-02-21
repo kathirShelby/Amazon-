@@ -4,13 +4,8 @@ import { formatCurrency } from "../utls/money.js";
 import {hello} from'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import{deliveryOptions,getDeliveryOption} from'../../data/delivery-option.js';
+import {renderPaymentSummary} from "./payment.js";
 
-hello();
-
-    const today= dayjs();
-    const deliveryDate= today.add(7,'days')
-    console.log(deliveryDate);
-    console.log(deliveryDate.format('dddd, MMMM D'));
     
   export function renderOrderSummary(){
         
@@ -147,6 +142,8 @@ hello();
 
             container.remove();
 
+            renderPaymentSummary();
+
             
             
             });
@@ -158,6 +155,7 @@ hello();
                 const {productId,deliveryOptionId}=element.dataset
                 updateDeliveryOption(productId,deliveryOptionId);
                 renderOrderSummary();
+                renderPaymentSummary();
 
             });
 
