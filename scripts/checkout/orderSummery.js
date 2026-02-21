@@ -1,9 +1,9 @@
 import { cart,removeFromCart,updateDeliveryOption } from "../../data/cart.js";
-import { products } from "../../data/products.js";
+import { products,getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utls/money.js";
 import {hello} from'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import{deliveryOptions} from'../../data/delivery-option.js';
+import{deliveryOptions,getDeliveryOption} from'../../data/delivery-option.js';
 
 hello();
 
@@ -21,23 +21,12 @@ hello();
 
             const productId= cartItem.productId;
 
-            let matchingproduct;
+            const matchingproduct = getProduct(productId);
 
-            products.forEach((product)=>{
-                if(product.id===productId){
-                    matchingproduct=product; 
-                }
-
-            });
 
             const deliveryOptionId= cartItem.deliveryOptionId;
 
-            let  deliveryOption;
-            deliveryOptions.forEach((option)=>{
-                if(option.id === deliveryOptionId){
-                    deliveryOption = option;
-                }
-            });
+            const   deliveryOption = getDeliveryOption(deliveryOptionId);
             const today= dayjs();
                 const deliveryDate = today.add(
                     deliveryOption.deliverydays,
