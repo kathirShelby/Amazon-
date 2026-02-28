@@ -1,4 +1,4 @@
-  import {formatCurrency} from '../scripts/utls/money.js';
+  import {formatCurrency} from '../../scripts/utls/money.js';
 
   describe('test the formatecurrency',()=>{
     it('converst cents into doller',()=>{
@@ -12,4 +12,7 @@
         expect(formatCurrency(2000.5)).toEqual('20.01');
     });
   });
+
+
+
 
