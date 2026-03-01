@@ -1,18 +1,18 @@
 class Cart{
      cartItems;
-     localStroageKey;
+     #localStroageKey;
 
 
      constructor(localStroageKey){
 
         
-        this.localStroageKey = localStroageKey;
-        this.loadfromstroage(); 
+        this.#localStroageKey = localStroageKey;
+        this.#loadfromstroage(); 
         
      }
 
-        loadfromstroage(){
-this.cartItems= JSON.parse (localStorage.getItem(this.localStroageKey));
+        #loadfromstroage(){
+this.cartItems= JSON.parse (localStorage.getItem(this.#localStroageKey));
 
   if(!this.cartItems){
               this.cartItems=[{ 
@@ -32,7 +32,7 @@ this.cartItems= JSON.parse (localStorage.getItem(this.localStroageKey));
 
             
                saveTostrorage(){
-    localStorage.setItem(this.localStroageKey,JSON.stringify(this.cartItems));
+    localStorage.setItem(this.#localStroageKey,JSON.stringify(this.cartItems));
   }
 
     addtocart(productId){
@@ -93,7 +93,6 @@ this.cartItems= JSON.parse (localStorage.getItem(this.localStroageKey));
 
  const cart=  new Cart('cart-oop');
  const bussinessCart= new Cart('cart-business');
-
 
   console.log(cart);
   console.log(bussinessCart);
