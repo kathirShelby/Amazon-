@@ -1,20 +1,15 @@
 import { renderOrderSummary } from "./checkout/orderSummery.js";
 import { renderPaymentSummary } from "./checkout/payment.js";
-import { loadProducts } from "../data/products.js";
+import { loadProducts,loadProductFetch } from "../data/products.js";
 import { loadCart } from "../data/cart.js";
 
 //import '../data/cart-class.js';
 //import '../data/backend-pratice.js';
 
 Promise.all([
-      new Promise((resolve)=>{
-       
-      loadProducts(()=>{
-      resolve('value1');
-      });
-
-}),  
-new Promise((resolve)=>{
+ 
+      loadProductFetch(),
+     new Promise((resolve)=>{
                  loadCart(()=>{
                  resolve();
            });
