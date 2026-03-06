@@ -116,10 +116,15 @@
      console.log ('load products');
     
         
+    }).catch((error)=>{
+       console.log('error try again')
+
     });
 
     return promise
    }
+
+  
    /*
 
    loadProductFetch().then(()=>{
@@ -147,9 +152,15 @@
      fun();
      });
 
+      xhr.addEventListener('error',()=>{
+      console.log('error try again')
+      })
+
      xhr.open('GET','https://supersimplebackend.dev/products');
      xhr.send();
    }
+
+  
   
 
   
