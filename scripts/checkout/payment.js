@@ -2,6 +2,7 @@
  import { getProduct} from "../../data/products.js";
  import { getDeliveryOption} from "../../data/delivery-option.js";
  import {formatCurrency} from"../utls/money.js";
+ import { addOrder } from "../../data/orders.js";
  export function renderPaymentSummary(){
     let productPriceCents = 0;
    let shippingPriceCents= 0;
@@ -50,11 +51,35 @@
             <div class="payment-summary-money">$${formatCurrency(totalCents)}</div>
           </div>
 
-          <button class="place-order-button button-primary">
+          <button class="place-order-button button-primary
+           js-place-order">
             Place your order
           </button>
  `;
 
  document.querySelector('.js-payment-summary ')
  .innerHTML = paymentSummaryHTML;
-}
+
+ document.querySelector('.js-place-order')
+ .addEventListener('click',async()=>{
+  try{
+
+     const response = await fetch('https://supersimplebackend.dev/orders',{
+
+    method: 'POST',
+
+    headers: {
+      'Content-type':'application/json'
+    },
+    body: JSON.stringify({
+      cart: cart
+    })
+  });
+    const order = await response.json()
+    addOrder(order);
+  }catch (error){
+    console.log('unexpected error try again later')
+    }
+     window.location.href = 'orders.html'
+     });
+   }
