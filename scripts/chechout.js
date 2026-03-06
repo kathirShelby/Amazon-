@@ -6,6 +6,28 @@ import { loadCart } from "../data/cart.js";
 //import '../data/cart-class.js';
 //import '../data/backend-pratice.js';
 
+  async function loadPage (){
+    
+
+      await loadProductFetch();
+
+    await new Promise((resolve)=>{
+                 loadCart(()=>{
+                 resolve();
+           });
+         });  
+         
+        renderOrderSummary();
+        renderPaymentSummary();
+
+
+     
+}
+loadPage()
+
+
+/*
+
 Promise.all([
  
       loadProductFetch(),
@@ -20,6 +42,8 @@ Promise.all([
         renderPaymentSummary();
 
       });
+
+      */
 
 /*
 new Promise((resolve)=>{
