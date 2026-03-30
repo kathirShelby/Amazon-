@@ -1,4 +1,6 @@
   export  let  cart; 
+  
+  
 
   loadfromstroage();
 
@@ -29,7 +31,7 @@
   }
 
    
-         export function addtocart(productId){
+        export function addtocart(productId, quantity = 1){
 
             
             let matchingItem;
@@ -40,11 +42,11 @@
             }
           });
           if (matchingItem){
-            matchingItem.quantity+=1;
+           matchingItem.quantity += quantity;
           }else{
             cart.push({
               productId:productId,
-              quantity:1,
+           quantity: quantity,
               deliveryOptionId:'1'
             });
           }  

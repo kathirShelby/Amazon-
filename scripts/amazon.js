@@ -1,10 +1,10 @@
 import { cart, addtocart } from "../data/cart.js";
 import { formatCurrency } from "./utls/money.js";
-import { products,loadProducts } from "../data/products.js";
+import { products } from "../data/products.js";
 
-loadProducts(renderProductsGrid);
+//loadProducts(renderProductsGrid);
 
-function renderProductsGrid(){
+//function renderProductsGrid(){
 
           let productHTML='';
 
@@ -25,7 +25,7 @@ function renderProductsGrid(){
                       <img class="product-rating-stars"
                         src="${product.getStarsUrl()}">
                       <div class="product-rating-count link-primary">
-                        ${product.rating.counts}
+                      ${product.rating.count}
                       </div>
                     </div>
 
@@ -81,20 +81,31 @@ function renderProductsGrid(){
                       
                     }
 
-                    document.querySelectorAll('.js-add-to-cart')
-                    .forEach((button)=>{
-                      button.addEventListener('click',()=>{
-                      const productId=button.dataset.productId;
-                      addtocart(productId);
+                  document.querySelectorAll('.js-add-to-cart')
+                  .forEach((button) => {
+                    button.addEventListener('click', () => {
+                      const productId = button.dataset.productId;
+
+                      const container = button.closest('.product-container');
+                      const quantity = Number(
+                        container.querySelector('select').value
+                      );
+
+                      addtocart(productId, quantity);
                       updateCartQuantity();
 
-                  
+                      // ✅ ADD THIS PART (animation)
+                      const addedMessage = container.querySelector('.added-to-cart');
+                      addedMessage.style.opacity = 1;
 
-                  
-                      });
+                      setTimeout(() => {
+                        addedMessage.style.opacity = 0;
+                      }, 2000);
                     });
+                  });
+                  updateCartQuantity();
 
-        }
+        ///}
 
 
 

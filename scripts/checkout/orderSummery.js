@@ -1,7 +1,7 @@
 import { cart,removeFromCart,updateDeliveryOption } from "../../data/cart.js";
 import { products,getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utls/money.js";
-import {hello} from'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
+//import {hello} from'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import{deliveryOptions,getDeliveryOption} from'../../data/delivery-option.js';
 import {renderPaymentSummary} from "./payment.js";
@@ -61,9 +61,20 @@ import {renderPaymentSummary} from "./payment.js";
                         <span>
                         Quantity: <span class="quantity-label">${cartItem.quantity}</span>
                         </span>
-                        <span class="update-quantity-link link-primary">
-                        Update
-                        </span>
+                      <span class="update-quantity-link link-primary js-update-link"
+  data-product-id="${matchingproduct.id}">
+  Update
+</span>
+
+<input class="quantity-input js-quantity-input-${matchingproduct.id}"
+  type="number" min="1" value="${cartItem.quantity}"
+  style="display:none; width:50px;">
+
+<span class="save-quantity-link link-primary js-save-link"
+  data-product-id="${matchingproduct.id}"
+  style="display:none;">
+  Save
+</span>
                         <span class="delete-quantity-link link-primary js-delete-link js-delete-link-${matchingproduct.id}
                          "data-product-id=${matchingproduct.id}>
                         Delete
@@ -133,16 +144,58 @@ import {renderPaymentSummary} from "./payment.js";
 
         document.querySelector('.js-order-summary').
         innerHTML=cartSummaryHTML;
+        // ✅ SHOW INPUT
+document.querySelectorAll('.js-update-link')
+  .forEach((link) => {
+    link.addEventListener('click', () => {
+      const productId = link.dataset.productId;
+
+      document.querySelector(`.js-quantity-input-${productId}`).style.display = 'inline-block';
+      document.querySelector(`.js-save-link[data-product-id="${productId}"]`).style.display = 'inline';
+
+      link.style.display = 'none';
+    });
+  });
+
+
+// ✅ SAVE NEW QUANTITY
+document.querySelectorAll('.js-save-link')
+  .forEach((link) => {
+    link.addEventListener('click', () => {
+      const productId = link.dataset.productId;
+
+      const input = document.querySelector(`.js-quantity-input-${productId}`);
+      const newQuantity = Number(input.value);
+      document.querySelector(
+        `.js-product-quantity-${productId} .quantity-label`
+        ).innerHTML = newQuantity;
+
+      cart.forEach((item) => {
+        if (item.productId === productId) {
+          item.quantity = newQuantity;
+        }
+      });
+      document.querySelector(`.js-quantity-input-${productId}`).style.display = 'none';
+document.querySelector(`.js-save-link[data-product-id="${productId}"]`).style.display = 'none';
+
+document.querySelector(`.js-update-link[data-product-id="${productId}"]`).style.display = 'inline';
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      renderOrderSummary();
+      renderPaymentSummary();
+    });
+  });
 
         document.querySelectorAll('.js-delete-link')
         .forEach((link)=>{
             link.addEventListener('click',()=>{
-            const prouductId= link.dataset.productId;
-            removeFromCart(prouductId);
+           const productId = link.dataset.productId;
+           removeFromCart(productId);
 
-            const container=  document.querySelector(
-                `.js-cart-item-container-${prouductId}`
-            );
+                 const container = document.querySelector(
+                `.js-cart-item-container-${productId}`
+                );
 
             container.remove();
 
